@@ -93,14 +93,11 @@
 /media_service/target
 
 # VS Code launch configurations with sensitive environment variables
-.vscode/launch.json
 
 # Local Development
-.env
 !.env.example
 docker-compose.override.yml
 *.log
-.vscode/
 .idea/
 
 # AI Service (Python)
@@ -159,3 +156,8 @@ vacademy_devops/hetzner/values-prod-hetzner.yaml
 
 # Local dev config per service (hardcoded secrets for terminal runs) — never commit
 **/src/main/resources/application-local.properties
+temp_auto_push.bat
+temp_interactive_push.bat
+branch_structure.json
+config.bat
+node_modules

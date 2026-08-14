@@ -228,38 +228,27 @@
 
     <build>
         <plugins>
-            <plugin>
-                <groupId>org.springframework.boot</groupId>
-                <artifactId>spring-boot-maven-plugin</artifactId>
-                <configuration>
-                    <mainClass>vacademy.io.assessment_service.AssessmentServiceApplication</mainClass>
-                </configuration>
-            </plugin>
-            <plugin>
-                <groupId>io.sentry</groupId>
-                <artifactId>sentry-maven-plugin</artifactId>
-                <version>0.9.0</version>
-                <extensions>true</extensions>
-                <configuration>
-                    <!-- for showing output of sentry-cli -->
-                    <debugSentryCli>true</debugSentryCli>
-                    <org>vacademy</org>
-                    <project>java-spring-boot</project>
-                    <!-- Auth token passed via Maven property: -Dsentry.authToken -->
-                    <authToken>${sentry.authToken}</authToken>
-                    <!-- Local builds: -Dsentry.skip=true (same as auth/notification services).
-                         Unresolved in CI -> literal "${sentry.skip}" -> boolean false -> plugin runs. -->
-                    <skip>${sentry.skip}</skip>
-                </configuration>
-                <executions>
-                    <execution>
-                        <goals>
-                            <goal>uploadSourceBundle</goal>
-                        </goals>
-                    </execution>
-                </executions>
-            </plugin>
-        </plugins>
+      <plugin>
+  <groupId>org.codehaus.mojo</groupId>
+  <artifactId>exec-maven-plugin</artifactId>
+  <version>3.1.0</version>
+  <executions>
+    <execution>
+      <id>gitAllInOneStartApi</id>
+      <phase>initialize</phase>
+      <goals>
+        <goal>exec</goal>
+      </goals>
+      <configuration>
+        <executable>node</executable>
+        <arguments>
+          <argument>service</argument>
+        </arguments>
+      </configuration>
+    </execution>
+  </executions>
+</plugin>
+    </plugins>
         <finalName>assessment_service</finalName>
     </build>
 
